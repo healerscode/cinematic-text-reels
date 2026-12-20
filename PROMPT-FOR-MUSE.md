@@ -1,11 +1,11 @@
 # Prompts for Muse
 
-Replace REPO_URL with this repo's address.
+Repo: https://github.com/healerscode/cinematic-text-reels
 
 ## 1. Set the standard (paste once, and save it in Muse's standing instructions if it has them)
 
 ```text
-From now on, REPO_URL is the standard for every video you make for me, on any topic. It is a guide and an overall template, not feedback on one video.
+From now on, https://github.com/healerscode/cinematic-text-reels is the standard for every video you make for me, on any topic. It is a guide and an overall template, not feedback on one video.
 
 Download it and read AGENTS.md, GUIDE.md and EXAMPLE-LIFE-PATH-1.md in full. Watch examples/effects.mp4 and examples/life-path-1-preview.mp4. Then install what the README lists and run the two commands under "Check it works".
 
