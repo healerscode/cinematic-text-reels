@@ -58,7 +58,10 @@ say(not e, "no capital letter under 38 px tall", ", ".join(e))
 
 g = r["beat"] / 2
 e = [f"{name(i)} @ {a}" for i in words for a in M.landings(i) if abs(a / g - round(a / g)) * g > .5 / r["fps"]]
-say(not e, f"every landing on the half-beat grid ({g:.3f} s)", ", ".join(e))
+if r.get("timing") == "voice":
+    print("SKIP  half-beat grid: this video is timed to the voice. Land each key word within 2 frames of its spoken stress.")
+else:
+    say(not e, f"every landing on the half-beat grid ({g:.3f} s)", ", ".join(e))
 
 first = [i for i in r["text"] if min(M.landings(i)) <= 0]
 say(bool([i for i in first if i["role"] != "numeral"]), "readable text on frame 0")

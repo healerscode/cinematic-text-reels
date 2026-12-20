@@ -1,0 +1,188 @@
+{
+ "title": "LIST template (20 to 25 s)",
+ "_how": "Tips, signs or steps. One item per shot, three is best, the last item is the biggest. See FORMATS.md.",
+ "fps": 24,
+ "bpm": 120,
+ "theme": "cobalt",
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.0,
+   "plate": "summit"
+  },
+  {
+   "start": 3.0,
+   "end": 7.0,
+   "plate": "road",
+   "transition": "whip"
+  },
+  {
+   "start": 7.0,
+   "end": 11.0,
+   "plate": "bloom",
+   "transition": "flash"
+  },
+  {
+   "start": 11.0,
+   "end": 15.0,
+   "plate": "ascend",
+   "transition": "whip"
+  },
+  {
+   "start": 15.0,
+   "end": 18.0,
+   "plate": "bloom",
+   "transition": "flash"
+  },
+  {
+   "start": 18.0,
+   "end": 23.0,
+   "video": "../brand/end-card.mp4",
+   "end_card": true,
+   "cue": "whoosh"
+  }
+ ],
+ "text": [
+  {
+   "text": "3 SIGNS",
+   "role": "title",
+   "fx": "cut",
+   "at": 0,
+   "out": 2.95,
+   "y": 520,
+   "size": 200,
+   "color": "accent",
+   "exit": "whip"
+  },
+  {
+   "text": "YOU'RE READY",
+   "role": "voice",
+   "fx": "rise",
+   "at": 1.0,
+   "out": 2.95,
+   "y": 720,
+   "size": 90,
+   "exit": "whip"
+  },
+  {
+   "text": "TO GROW.",
+   "role": "title",
+   "fx": "slam",
+   "at": 1.5,
+   "out": 2.95,
+   "y": 920,
+   "size": 200,
+   "exit": "whip"
+  },
+  {
+   "text": "1.",
+   "role": "title",
+   "fx": "slam",
+   "at": 3.5,
+   "out": 6.95,
+   "y": 600,
+   "size": 240,
+   "color": "accent",
+   "exit": "whip"
+  },
+  {
+   "text": "THE TIP",
+   "role": "title",
+   "fx": "rise",
+   "at": 4.0,
+   "out": 6.95,
+   "y": 830,
+   "size": 140,
+   "exit": "whip"
+  },
+  {
+   "text": "why it matters",
+   "role": "support",
+   "fx": "rise",
+   "at": 5.5,
+   "out": 6.95,
+   "y": 960,
+   "exit": "whip"
+  },
+  {
+   "text": "2.",
+   "role": "title",
+   "fx": "slam",
+   "at": 7.5,
+   "out": 10.95,
+   "y": 600,
+   "size": 240,
+   "color": "accent",
+   "exit": "whip"
+  },
+  {
+   "text": "THE TIP",
+   "role": "title",
+   "fx": "rise",
+   "at": 8.0,
+   "out": 10.95,
+   "y": 830,
+   "size": 140,
+   "exit": "whip"
+  },
+  {
+   "text": "why it matters",
+   "role": "support",
+   "fx": "rise",
+   "at": 9.5,
+   "out": 10.95,
+   "y": 960,
+   "exit": "whip"
+  },
+  {
+   "text": "3.",
+   "role": "title",
+   "fx": "slam",
+   "at": 11.5,
+   "out": 14.95,
+   "y": 600,
+   "size": 300,
+   "color": "accent",
+   "exit": "whip"
+  },
+  {
+   "text": "THE BEST ONE",
+   "role": "title",
+   "fx": "rise",
+   "at": 12.0,
+   "out": 14.95,
+   "y": 830,
+   "size": 170,
+   "exit": "whip"
+  },
+  {
+   "text": "why it matters",
+   "role": "support",
+   "fx": "rise",
+   "at": 13.5,
+   "out": 14.95,
+   "y": 960,
+   "exit": "whip"
+  },
+  {
+   "text": "WHICH ONE",
+   "role": "voice",
+   "fx": "rise",
+   "at": 15.5,
+   "out": 17.95,
+   "y": 620,
+   "size": 96,
+   "exit": "whip"
+  },
+  {
+   "text": "IS YOU?",
+   "role": "title",
+   "fx": "slam",
+   "at": 16.0,
+   "out": 17.95,
+   "y": 880,
+   "size": 250,
+   "exit": "whip"
+  }
+ ]
+}

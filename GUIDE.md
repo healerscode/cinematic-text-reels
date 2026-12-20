@@ -1,6 +1,6 @@
 # The cinematic text guide
 
-**This is the standard for every video, on any topic.** It is a method and a template, not notes on one video. The Life Path 1 reel is only the worked example. What is fixed and what you choose is listed in [AGENTS.md](AGENTS.md).
+**This is the standard for every video, on any topic and in any format.** It is a method and a set of templates, not notes on one video. The formats and their templates are in [FORMATS.md](FORMATS.md). The Life Path 1 reel is only the worked example. What is fixed and what you choose is listed in [AGENTS.md](AGENTS.md).
 
 Exact numbers for high-impact text in vertical social video. Everything here is implemented in `kit/`; if you use another tool, copy the numbers.
 
@@ -18,7 +18,7 @@ Canvas 1080x1920, 24 fps (it matches AI-generated footage, which is usually 24).
 
 ## The shape of a video
 
-Copy [reels/template.json](reels/template.json) and fill it. Keep the order; use only the parts the topic needs.
+Copy the closest template from [templates/](templates/) and fill it. Every format is a cut-down of this full shape. Keep the order; use only the parts the topic needs.
 
 | Part | Job | Usual effect | Length |
 |---|---|---|---|
@@ -30,9 +30,7 @@ Copy [reels/template.json](reels/template.json) and fill it. Keep the order; use
 | Payoff | the line worth sharing | TRACK-IN, SLAM in the accent | 3 to 4 s |
 | End card | the approved card, nothing added | none | 5 s |
 
-- **Short video (12 to 15 s):** hook, big idea, payoff, end card.
-- **A list or tips:** repeat Proof, one shot per item, and make the last item the biggest.
-- **Someone talking to camera:** their voice sets the timing. Put text only on the key words, keep it off the face, and use at most one SLAM per 5 s.
+Per format: [FORMATS.md](FORMATS.md). Short hook, text reel, list, quote and talking head each have a template.
 
 ## The end card
 

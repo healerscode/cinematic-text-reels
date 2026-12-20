@@ -1,0 +1,91 @@
+{
+ "title": "TALKING HEAD template (any length)",
+ "_how": "A person speaking to camera. Their voice sets every time: put \"at\" on the spoken stress of each key word (from a transcript with word times), not on the beat grid. Swap each plate for {\"video\": \"../footage/NAME.mp4\", \"keep_sound\": true}. Text sits low, under the face. See FORMATS.md.",
+ "fps": 24,
+ "bpm": 120,
+ "theme": "cobalt",
+ "timing": "voice",
+ "shots": [
+  {
+   "start": 0,
+   "end": 4.5,
+   "plate": "road"
+  },
+  {
+   "start": 4.5,
+   "end": 9.0,
+   "plate": "road"
+  },
+  {
+   "start": 9.0,
+   "end": 14.0,
+   "video": "../brand/end-card.mp4",
+   "end_card": true,
+   "cue": "whoosh"
+  }
+ ],
+ "text": [
+  {
+   "text": "THE HOOK LINE",
+   "role": "title",
+   "fx": "cut",
+   "at": 0,
+   "out": 1.42,
+   "y": 1150,
+   "size": 120,
+   "exit": "cut"
+  },
+  {
+   "text": "SECOND PHRASE",
+   "role": "title",
+   "fx": "cut",
+   "at": 1.46,
+   "out": 2.92,
+   "y": 1150,
+   "size": 120,
+   "exit": "cut"
+  },
+  {
+   "text": "KEY WORD",
+   "role": "title",
+   "fx": "slam",
+   "at": 3.13,
+   "out": 4.46,
+   "y": 1150,
+   "size": 190,
+   "color": "accent",
+   "exit": "cut"
+  },
+  {
+   "text": "THE NEXT POINT",
+   "role": "title",
+   "fx": "cut",
+   "at": 4.54,
+   "out": 6.08,
+   "y": 1150,
+   "size": 120,
+   "exit": "cut"
+  },
+  {
+   "text": "AND WHY",
+   "role": "title",
+   "fx": "cut",
+   "at": 6.21,
+   "out": 7.46,
+   "y": 1150,
+   "size": 120,
+   "exit": "cut"
+  },
+  {
+   "text": "IT MATTERS",
+   "role": "title",
+   "fx": "cut",
+   "at": 7.54,
+   "out": 8.96,
+   "y": 1150,
+   "size": 120,
+   "color": "accent",
+   "exit": "cut"
+  }
+ ]
+}

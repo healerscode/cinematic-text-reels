@@ -277,9 +277,20 @@ def run(*a):
     return subprocess.run([FFMPEG, "-hide_banner", "-y", *map(str, a)], capture_output=True, text=True)
 
 
-def clip_sound(path):
-    """The end card's own sound as stereo floats. Empty if the clip is silent."""
-    p = subprocess.run([FFMPEG, "-v", "error", "-i", str(path), "-vn", "-ac", "2", "-ar", str(S.SR), "-f", "s16le", "-"], capture_output=True)
+def own_sound(r):
+    """The end card's sound, and the sound of any shot marked "keep_sound" (a person talking)."""
+    out = []
+    for s in r["shots"]:
+        if "video" in s and s.get("end_card"):
+            out.append((s["start"], clip_sound(Path(r["dir"]) / s["video"]), "card"))
+        elif "video" in s and s.get("keep_sound"):
+            out.append((s["start"], clip_sound(Path(r["dir"]) / s["video"], s.get("offset", 0), s["end"] - s["start"]), "voice"))
+    return out
+
+
+def clip_sound(path, start=0, dur=None):
+    """A clip's own sound as stereo floats. Empty if the clip is silent."""
+    p = subprocess.run([FFMPEG, "-v", "error", "-ss", str(start), "-i", str(path), *(["-t", str(dur)] if dur else []), "-vn", "-ac", "2", "-ar", str(S.SR), "-f", "s16le", "-"], capture_output=True)
     return np.frombuffer(p.stdout, "<i2").reshape(-1, 2) / 32768
 
 
@@ -290,7 +301,7 @@ def audio(r, tmp):
         src = Path(r["dir"]) / r["music"]
     else:
         x = S.mix(cues(r), r["duration"], [(s["start"], s["end"], s.get("plate")) for s in r["shots"]], r["beat"],
-                  own=[(s["start"], clip_sound(Path(r["dir"]) / s["video"])) for s in r["shots"] if s.get("end_card")])
+                  own=own_sound(r))
         with wave.open(str(raw), "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(S.SR)
             w.writeframes((np.clip(x, -1, 1) * 32000).astype("<i2").tobytes())

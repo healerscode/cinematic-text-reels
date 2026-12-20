@@ -1,0 +1,126 @@
+{
+ "title": "SHORT HOOK template (12 to 15 s)",
+ "_how": "One idea, fast. Hook, big idea, payoff, end card. See FORMATS.md.",
+ "fps": 24,
+ "bpm": 120,
+ "theme": "cobalt",
+ "shots": [
+  {
+   "start": 0,
+   "end": 3.0,
+   "plate": "summit"
+  },
+  {
+   "start": 3.0,
+   "end": 6.5,
+   "plate": "road",
+   "transition": "whip"
+  },
+  {
+   "start": 6.5,
+   "end": 10.0,
+   "plate": "ascend",
+   "transition": "flash"
+  },
+  {
+   "start": 10.0,
+   "end": 15.0,
+   "video": "../brand/end-card.mp4",
+   "end_card": true,
+   "cue": "whoosh"
+  }
+ ],
+ "text": [
+  {
+   "text": "YOUR TOPIC",
+   "role": "voice",
+   "fx": "cut",
+   "at": 0,
+   "out": 1.0,
+   "y": 450,
+   "size": 112,
+   "exit": "whip"
+  },
+  {
+   "text": "A LINE THAT OPENS",
+   "role": "voice",
+   "fx": "rise",
+   "at": 1.5,
+   "out": 2.95,
+   "y": 420,
+   "size": 70,
+   "exit": "whip"
+  },
+  {
+   "text": "A QUESTION",
+   "role": "title",
+   "fx": "slam",
+   "at": 2.0,
+   "out": 2.95,
+   "y": 650,
+   "size": 210,
+   "exit": "whip"
+  },
+  {
+   "text": "THE SETUP",
+   "role": "voice",
+   "fx": "rise",
+   "at": 3.5,
+   "out": 6.45,
+   "y": 540,
+   "exit": "push"
+  },
+  {
+   "text": "VERB",
+   "role": "hero",
+   "fx": "slam",
+   "at": 4.0,
+   "out": 6.45,
+   "y": 890,
+   "size": 330,
+   "exit": "push"
+  },
+  {
+   "text": "THE REST",
+   "role": "voice",
+   "fx": "rise",
+   "at": 4.5,
+   "out": 6.45,
+   "y": 1040,
+   "cue": "thump",
+   "exit": "push"
+  },
+  {
+   "text": "WHAT CHANGES",
+   "role": "voice",
+   "fx": "rise",
+   "at": 7.0,
+   "out": 9.95,
+   "y": 700,
+   "size": 88,
+   "exit": "whip"
+  },
+  {
+   "text": "FOR THEM",
+   "role": "voice",
+   "fx": "rise",
+   "at": 7.75,
+   "out": 9.95,
+   "y": 830,
+   "size": 88,
+   "exit": "whip"
+  },
+  {
+   "text": "PAYOFF.",
+   "role": "title",
+   "fx": "slam",
+   "at": 8.25,
+   "out": 9.95,
+   "y": 1100,
+   "size": 230,
+   "color": "accent",
+   "sweep": 8.65,
+   "exit": "whip"
+  }
+ ]
+}

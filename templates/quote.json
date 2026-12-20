@@ -1,0 +1,81 @@
+{
+ "title": "QUOTE template (12 s)",
+ "_how": "One line worth saving: an affirmation, a teaching, a client's words. Calm, one SLAM at most. See FORMATS.md.",
+ "fps": 24,
+ "bpm": 120,
+ "theme": "cobalt",
+ "shots": [
+  {
+   "start": 0,
+   "end": 4.5,
+   "plate": "bloom"
+  },
+  {
+   "start": 4.5,
+   "end": 7.0,
+   "plate": "ascend",
+   "transition": "flash"
+  },
+  {
+   "start": 7.0,
+   "end": 12.0,
+   "video": "../brand/end-card.mp4",
+   "end_card": true,
+   "cue": "whoosh"
+  }
+ ],
+ "text": [
+  {
+   "text": "A REMINDER",
+   "role": "voice",
+   "fx": "cut",
+   "at": 0,
+   "out": 1.45,
+   "y": 480,
+   "size": 96,
+   "exit": "whip"
+  },
+  {
+   "text": "THE FIRST PART",
+   "role": "voice",
+   "fx": "track",
+   "at": 1.5,
+   "out": 6.95,
+   "y": 640,
+   "size": 92,
+   "exit": "embers"
+  },
+  {
+   "text": "OF THE LINE",
+   "role": "voice",
+   "fx": "rise",
+   "at": 2.5,
+   "out": 6.95,
+   "y": 760,
+   "size": 92,
+   "exit": "embers"
+  },
+  {
+   "text": "PAYOFF.",
+   "role": "title",
+   "fx": "slam",
+   "at": 3.5,
+   "out": 6.95,
+   "y": 990,
+   "size": 240,
+   "color": "accent",
+   "sweep": 3.9,
+   "impact": 0.5,
+   "exit": "embers"
+  },
+  {
+   "text": "NAME",
+   "role": "support",
+   "fx": "rise",
+   "at": 5.0,
+   "out": 6.95,
+   "y": 1120,
+   "exit": "embers"
+  }
+ ]
+}
