@@ -1,6 +1,8 @@
 # Cinematic text for vertical reels
 
-A style guide and a small working kit for high-impact text in TikTok, Reels and Shorts videos. Made so that an AI agent can download it, match the examples, and check its own work.
+The standard for how The Healer's Code videos are made: a style guide, a template and a small working kit for high-impact text in TikTok, Reels and Shorts. An AI agent can download it, follow it and check its own work.
+
+> **Use this as the guide and overall template for every video.** It is not feedback on one video. The Life Path 1 reel inside is a worked example of the method. The end card is approved and stays as it is.
 
 **Watch first:** [examples/effects.mp4](examples/effects.mp4) (each effect, labelled) and [examples/life-path-1-preview.mp4](examples/life-path-1-preview.mp4) (a full reel on stand-in backgrounds).
 
@@ -8,9 +10,10 @@ A style guide and a small working kit for high-impact text in TikTok, Reels and 
 
 ## If you are an agent, read in this order
 
-1. [GUIDE.md](GUIDE.md): the laws, the numbers, the effect recipes, the checklist.
-2. [REBUILD-LIFE-PATH-1.md](REBUILD-LIFE-PATH-1.md): a full reel, beat by beat.
-3. `reels/life-path-1.json`: the same plan as data. Copy it to start a new reel.
+1. [AGENTS.md](AGENTS.md): how to use this standard, what is fixed and what you choose.
+2. [GUIDE.md](GUIDE.md): the laws, the shape of a video, the numbers, the effects, the checklist.
+3. [reels/template.json](reels/template.json): copy this to start any new video.
+4. [EXAMPLE-LIFE-PATH-1.md](EXAMPLE-LIFE-PATH-1.md): the standard applied once, beat by beat.
 
 If you are a person: copy the prompt in [PROMPT-FOR-MUSE.md](PROMPT-FOR-MUSE.md).
 
@@ -35,14 +38,15 @@ Tested with Python 3.9, numpy 2.0, Pillow 11.3 and ffmpeg 6.0.
 
 The still should match [examples/still-cobalt.jpg](examples/still-cobalt.jpg), and the checker should print `READY`.
 
-## Make a reel
+## Make a video
 
 ```bash
-python3 kit/render.py reels/life-path-1.json -o out/reel.mp4
-python3 kit/check.py reels/life-path-1.json out/reel.mp4
+cp reels/template.json reels/my-video.json      # then fill in words, times and footage
+python3 kit/render.py reels/my-video.json -o out/my-video.mp4
+python3 kit/check.py reels/my-video.json out/my-video.mp4
 ```
 
-A 23 s reel took about 3 minutes on an 8-core laptop. Use `--workers 2` on a small machine.
+A 24.5 s reel took about 2 to 3 minutes on an 8-core laptop. Use `--workers 2` on a small machine.
 
 ## The reel file
 
@@ -50,6 +54,11 @@ A 23 s reel took about 3 minutes on an 8-core laptop. Use `--workers 2` on a sma
 {"start": 0, "end": 3, "video": "../footage/shot1.mp4", "luma_matte": [0.07, 0.16], "exposure": 0.8}
 ```
 A shot. Use `video` (path from the reel file) or a built-in `plate`: `summit`, `road`, `bloom`, `storm`, `ascend`, `end`. Optional `transition`: `whip`, `flash`, `drop`. `offset` starts later in the clip.
+
+```json
+{"start": 19.5, "end": 24.5, "video": "../brand/end-card.mp4", "end_card": true, "cue": "whoosh"}
+```
+The end card: always the last shot, shown untouched with its own sound. The checker fails a video that leaves it out, cuts it short or changes it.
 
 ```json
 {"text": "BLAZE", "role": "hero", "fx": "slam", "at": 4.0, "out": 5.25, "y": 890, "size": 330, "exit": "push"}
@@ -60,6 +69,8 @@ A line. `at` = fully readable and sound hits. `out` = gone. `fx`: `slam`, `rise`
 
 | Path | What |
 |---|---|
+| `brand/` | the approved end card |
+| `reels/template.json` | blank plan for any topic |
 | `kit/motion.py` | easing, type, every text effect |
 | `kit/plates.py` | stand-in backgrounds and the subject matte |
 | `kit/sound.py` | all sound, made from numpy, nothing sampled |
@@ -79,4 +90,4 @@ What this one adds: Python and ffmpeg only, sound locked to the landing frame, a
 
 ## License
 
-Code and text: MIT, see [LICENSE](LICENSE). Fonts: Anton, Cinzel and DM Sans under the SIL Open Font License 1.1; their licenses are in `fonts/`. The names "The Healer's Code" and "healerscode.com" are not covered by the MIT license.
+Code and text: MIT, see [LICENSE](LICENSE). Fonts: Anton, Cinzel and DM Sans under the SIL Open Font License 1.1; their licenses are in `fonts/`. The end card in `brand/`, the logo, and the names "The Healer's Code" and "healerscode.com" belong to The Healer's Code and are not covered by the MIT license.

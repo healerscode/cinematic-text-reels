@@ -70,12 +70,15 @@ def shot_at(t):
     return R["shots"][-1]
 
 
+def source_frame(s, t):
+    """The footage frame at time t, 0 to 1. Holds on the last frame when the clip runs out."""
+    i = min(s["_count"], 1 + int((t - s["start"] + s.get("offset", 0)) * R["fps"] + 1e-6))
+    return np.asarray(Image.open(Path(s["_frames"]) / f"{i:05d}.jpg").convert("RGB"), np.float32) / 255
+
+
 def background(s, t, th):
     if "video" in s:
-        d = Path(s["_frames"])
-        files = s["_count"]
-        i = min(files, 1 + int((t - s["start"] + s.get("offset", 0)) * R["fps"]))
-        a = np.asarray(Image.open(d / f"{i:05d}.jpg").convert("RGB"), np.float32) / 255
+        a = source_frame(s, t)
         m = P.luma_matte(a, *s["luma_matte"]) if "luma_matte" in s else None
         return a * s.get("exposure", 0.8), m
     a, m = P.plate(s.get("plate", "end"), t - s["start"], s["end"] - s["start"], th)
@@ -134,6 +137,8 @@ def frame(i):
     t = i / R["fps"]
     th, fps = M.THEMES[R["theme"]], R["fps"]
     s = shot_at(t)
+    if s.get("end_card"):        # approved artwork: no grade, no grain, no bloom, no text on top
+        return (source_frame(s, t) * 255 + .5).astype(np.uint8)
     bg, matte = background(s, t, th)
 
     # ---- transitions live on the cut: whip = 0.21 s each side, flash = light on the cut, drop = cut to dark
@@ -272,13 +277,20 @@ def run(*a):
     return subprocess.run([FFMPEG, "-hide_banner", "-y", *map(str, a)], capture_output=True, text=True)
 
 
+def clip_sound(path):
+    """The end card's own sound as stereo floats. Empty if the clip is silent."""
+    p = subprocess.run([FFMPEG, "-v", "error", "-i", str(path), "-vn", "-ac", "2", "-ar", str(S.SR), "-f", "s16le", "-"], capture_output=True)
+    return np.frombuffer(p.stdout, "<i2").reshape(-1, 2) / 32768
+
+
 def audio(r, tmp):
     """Mix, then set loudness: -14 LUFS, true peak under -1 dBTP, 48 kHz stereo."""
     raw, out = Path(tmp) / "raw.wav", Path(tmp) / "mix.wav"
     if r.get("music"):
         src = Path(r["dir"]) / r["music"]
     else:
-        x = S.mix(cues(r), r["duration"], [(s["start"], s["end"], s.get("plate")) for s in r["shots"]], r["beat"])
+        x = S.mix(cues(r), r["duration"], [(s["start"], s["end"], s.get("plate")) for s in r["shots"]], r["beat"],
+                  own=[(s["start"], clip_sound(Path(r["dir"]) / s["video"])) for s in r["shots"] if s.get("end_card")])
         with wave.open(str(raw), "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(S.SR)
             w.writeframes((np.clip(x, -1, 1) * 32000).astype("<i2").tobytes())

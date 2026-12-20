@@ -65,8 +65,8 @@ def shimmer(root=440):
                for i, (m, a) in enumerate(((1, .5), (1.5, .35), (2, .3), (3, .16), (4.01, .1)))) * .35
 
 
-def mix(cues, duration, shots, beat, seed=7):
-    """cues: [(time, name)]. Returns stereo float array."""
+def mix(cues, duration, shots, beat, seed=7, own=()):
+    """cues: [(time, name)]. own: [(time, stereo)] clips that bring their own sound. Returns stereo float array."""
     rng, n = np.random.default_rng(seed), int(round(duration * SR))
     fx, bed, duck = np.zeros((n, 2)), np.zeros((n, 2)), np.ones(n)
     tt = np.arange(n) / SR
@@ -101,6 +101,8 @@ def mix(cues, duration, shots, beat, seed=7):
     level = np.ones(n)
     for a, b, kind in shots:
         level[int(a * SR):int(b * SR)] = {"storm": .45, "end": .7}.get(kind, 1.0)
+    for at, clip in own:                              # the bed steps aside for the clip, then returns under the hold
+        level[int(at * SR):int(at * SR) + max(0, len(clip) - int(.4 * SR))] = 0
     level = lowpass(np.r_[np.full(SR, level[0]), level, np.full(SR, level[-1])], 3)[SR:SR + n]
     pulse = .55 + .45 * np.exp(-((tt % beat) / .16))
     for ch, det in enumerate((.997, 1.003)):
@@ -109,5 +111,12 @@ def mix(cues, duration, shots, beat, seed=7):
         air = band(rng.standard_normal(n), 2000, 6000) * .035
         bed[:, ch] = (pad * pulse * .16 + air * .5) * level
     out = bed * duck[:, None] + fx
+    for at, clip in own:
+        i = int(at * SR); clip = clip[:n - i].copy()
+        if not len(clip) or not np.abs(clip).max():
+            continue
+        clip *= .16 / np.sqrt((clip ** 2).mean())     # same average level as the rest of the reel
+        f = min(len(clip), int(.5 * SR)); clip[-f:] *= np.linspace(1, 0, f)[:, None]
+        out[i:i + len(clip)] += clip
     out[-int(.25 * SR):] *= np.linspace(1, 0, int(.25 * SR))[:, None] ** .5
     return np.tanh(out * .9)

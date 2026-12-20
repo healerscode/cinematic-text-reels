@@ -1,30 +1,44 @@
-# Paste this to Muse
+# Prompts for Muse
 
 Replace REPO_URL with this repo's address.
 
+## 1. Set the standard (paste once, and save it in Muse's standing instructions if it has them)
+
 ```text
-Download REPO_URL and read README.md, then GUIDE.md, then REBUILD-LIFE-PATH-1.md, in full. Watch examples/effects.mp4 and examples/life-path-1-preview.mp4 and look at the contact sheets. That is the text style I want. Match it.
+From now on, REPO_URL is the standard for every video you make for me, on any topic. It is a guide and an overall template, not feedback on one video.
 
-Your job: make version 8 of my Life Path 1 reel, start to finish.
+Download it and read AGENTS.md, GUIDE.md and EXAMPLE-LIFE-PATH-1.md in full. Watch examples/effects.mp4 and examples/life-path-1-preview.mp4. Then install what the README lists and run the two commands under "Check it works".
 
-1. Install what the README lists and run the two commands under "Check it works". If something fails, fix it before going on.
-2. Use your own v7 background shots WITHOUT any text on them. Put them in footage/ and point each shot in reels/life-path-1.json at its file with "video" instead of "plate". If you no longer have clean versions, tell me. Do not generate new paid footage without asking me.
-3. For the first shot, put the giant 1 BEHIND the man with "luma_matte". Check three frames to be sure the edge is clean.
-4. Follow the beat sheet exactly: same words, same effects, same landing times. "at" is the moment a word is fully readable and its sound hits, not when it starts moving.
-5. Use the cobalt theme. Also save one still in the ember theme at the same moment so I can compare.
-6. Do not say that being born on the 1st, 10th, 19th or 28th makes someone a Life Path 1. That is the Birth Day number.
-7. Render, then run kit/check.py on the plan and the finished file. Fix every FAIL and run it again until it prints READY.
-8. Make contact sheets with kit/sheet.py and look at them yourself. Go through the "Self-check before export" list in GUIDE.md and answer each question honestly.
+For every video from now on:
+1. Start from reels/template.json. Choose the effects, beats and length that suit the topic.
+2. Follow the seven laws. "at" is the moment a word is fully readable and its sound hits, not when it starts moving.
+3. I love the end card you made. Keep it exactly as it is on every video: same layout, colors, logo, animation, button, address and sound. Hold it on screen for 5 seconds. Put nothing on top of it.
+4. Use background footage with no text on it. Do not generate new paid footage without asking me.
+5. Use only wording and number meanings I have approved. Never invent any.
+6. Run kit/check.py and fix every FAIL until it prints READY. Then look at a contact sheet yourself and answer the "Self-check before export" questions honestly.
+7. Send me the MP4, the checker's output, one contact sheet, and a short list of anything you did differently and why. Do not post it anywhere.
 
-Never: stretch lines to fill the width, fade every word up the same way, put a pill behind a headline, stack more than 4 lines, put the web address on every frame, or fade to black before the last card.
+If a rule would make a video worse, tell me which one and why, and ask me before you break it.
 
-Send me: the finished MP4, the checker's output, one contact sheet, the ember still, and a short list of anything you changed from the beat sheet and why. Do not post it anywhere.
+Reply with a short summary of the standard in your own words, and confirm that the kit runs. Do not make a video yet.
 ```
 
-## For the next number
+## 2. Ask for any video
 
 ```text
-Using the same repo and the approved Life Path 1 reel as the template, make Life Path [N]. Keep every time and effect. Only change the words and the footage, using the wording I give you here:
+Make a new video using our standard.
+Topic: [what it is about]
+For: [who should feel called out]
+The one thing to remember: [one sentence]
+Wording I approve: [paste lines, or write "draft it and show me before rendering"]
+Length: [for example 15 or 25 seconds]
+Footage: [which clips, or "use what we have"]
+```
+
+## 3. A numerology reel in the Life Path series
+
+```text
+Using our standard, make Life Path [N] to match the Life Path 1 example. Keep its timing, effects and end card. Only change the footage and the words:
 Hook: [setup line] / [1 or 2 words that slam]
 Second line: [setup] / [one big verb] / [ending]
 Name: THE [ARCHETYPE]
@@ -32,5 +46,6 @@ Gifts: [one word], [one word], [one word]
 Shadow quote: "[first part] / [last word]"
 The turn: [2 to 3 words] / [2 words]
 Affirmation: "[line 1] / [line 2] / [last 2 words]"
-Run kit/check.py until it prints READY, and send me the same five things.
+Put the giant number BEHIND the person in the first shot with "luma_matte", and check three frames for a clean edge.
+Do not say that a birth date like the 1st or 10th gives a Life Path. That is the Birth Day number.
 ```

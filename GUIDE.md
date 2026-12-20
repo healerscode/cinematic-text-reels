@@ -1,5 +1,7 @@
 # The cinematic text guide
 
+**This is the standard for every video, on any topic.** It is a method and a template, not notes on one video. The Life Path 1 reel is only the worked example. What is fixed and what you choose is listed in [AGENTS.md](AGENTS.md).
+
 Exact numbers for high-impact text in vertical social video. Everything here is implemented in `kit/`; if you use another tool, copy the numbers.
 
 Canvas 1080x1920, 24 fps (it matches AI-generated footage, which is usually 24). Coordinates are pixels from the top left; `y` is the text **baseline**.
@@ -14,6 +16,40 @@ Canvas 1080x1920, 24 fps (it matches AI-generated footage, which is usually 24).
 6. **Silence before impact.** Leave 0.4 to 0.8 s with nothing new before the biggest word of a section.
 7. **Nothing is ever frozen.** Held text grows 1.2% per second. The background always pushes in.
 
+## The shape of a video
+
+Copy [reels/template.json](reels/template.json) and fill it. Keep the order; use only the parts the topic needs.
+
+| Part | Job | Usual effect | Length |
+|---|---|---|---|
+| Hook | say who or what it is for on frame 0, first punch by 2 s | BEHIND or cut, then SLAM | 2 to 3 s |
+| Setup and big idea | one strong verb, then the name of the idea | RISE, SLAM, TRACK-IN | 3 to 4 s |
+| Proof | up to three short items | SLOT ROLL | 3 to 4 s |
+| Tension | the problem, in words people really say | drop, FOCUS PULL, EMBER BURN | 2 to 3 s |
+| Turn | the answer | RISE | 1 to 2 s |
+| Payoff | the line worth sharing | TRACK-IN, SLAM in the accent | 3 to 4 s |
+| End card | the approved card, nothing added | none | 5 s |
+
+- **Short video (12 to 15 s):** hook, big idea, payoff, end card.
+- **A list or tips:** repeat Proof, one shot per item, and make the last item the biggest.
+- **Someone talking to camera:** their voice sets the timing. Put text only on the key words, keep it off the face, and use at most one SLAM per 5 s.
+
+## The end card
+
+Every video ends with [brand/end-card.mp4](brand/end-card.mp4). It is approved as it is.
+
+![The approved end card](brand/end-card.jpg)
+
+```json
+{"start": 19.5, "end": 24.5, "video": "../brand/end-card.mp4", "end_card": true, "cue": "whoosh"}
+```
+
+- `"end_card": true` passes it through untouched: no grain, glow, grading, shake or text on top. Its own sound plays.
+- Keep it on screen for 5 s. The animation takes about 2.5 s; the last frame then holds so people can read the button and the address.
+- It already asks viewers to act. Do not add another "find your number" screen before it.
+- If you have the project that made it, render from that for the best quality, with the same design.
+- The rules below for type, safe box, pills and color are for the screens **before** the card. Never use them as a reason to change it.
+
 ## Type
 
 | Role | Font | Size (px) | Tracking | Use |
@@ -25,7 +61,7 @@ Canvas 1080x1920, 24 fps (it matches AI-generated footage, which is usually 24).
 | numeral | Anton | 900 to 1150 | 0 | giant number behind the subject |
 
 - No capital under 38 px tall.
-- At most two font families on one screen, plus support on the closing card.
+- At most two font families on one screen, plus support.
 - **One baseline per line.** Draw every word with the same baseline anchor (`anchor="ls"` in Pillow). Never position words by their bounding box: J, Q, commas and quote marks then push words up or down by several pixels.
 - Gap between lines: at least 45 px from one baseline to the top of the next line's capitals.
 - Fill: white text gets a 10 to 20% darker foot. The accent gets a metal ramp: bright top edge, dark belly, bounce at the foot.
@@ -39,7 +75,7 @@ This is a deliberately strict overlap of published third-party measurements: Ree
 
 ## Color
 
-| | cobalt (recommended) | ember (the v7 family) |
+| | cobalt (recommended) | ember (warm) |
 |---|---|---|
 | main text | `#F4F6FA` | `#FFF8EC` |
 | accent, one line per screen | `#E7C894` gold | `#FFC45C` |
@@ -135,9 +171,10 @@ Never fade to black in the middle of a reel. It tells people it is over.
 | Orange pill behind headlines | Gold type, or nothing |
 | Leave five lines stacked | Clear the screen for the next idea |
 | A tick on every word | One cue per line, hits on big words |
-| Web address on every frame | Web address once, big, on the last card |
-| Fade to black before the last card | Whip straight into it |
-| Last line appears, then cut | 2 s or more to read the last card |
+| Web address on every frame | Web address once, on the end card |
+| Fade the last scene to black | Clear the text fast and cut straight to the end card |
+| Cut the end card short | Hold it for 5 s |
+| Redesign the end card | Use the approved file |
 
 ## Self-check before export
 
@@ -148,4 +185,5 @@ Run `python3 kit/check.py reels/NAME.json out/NAME.mp4`. It must print `READY`. 
 3. Watch with the sound off. Does it make sense?
 4. Watch at 25% size. Can you read every line once, without hurrying?
 5. Count the SLAMs. More than 5? Remove some.
-6. Is every claim true? See the note in [REBUILD-LIFE-PATH-1.md](REBUILD-LIFE-PATH-1.md).
+6. Is every claim true? For numerology: dates like the 1st, 10th, 19th and 28th give a **Birth Day** number. The **Life Path** uses the whole date of birth. Never mix them up, for any number.
+7. Does it end on the approved end card, unchanged?

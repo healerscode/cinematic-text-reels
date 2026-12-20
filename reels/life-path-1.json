@@ -1,5 +1,5 @@
 {
-  "title": "Life Path 1 (rebuild of v7, stand-in backgrounds)",
+  "title": "Life Path 1 (worked example, stand-in backgrounds)",
   "fps": 24, "bpm": 120, "theme": "cobalt",
   "shots": [
     {"start": 0.0,  "end": 3.0,  "plate": "summit"},
@@ -7,7 +7,7 @@
     {"start": 7.0,  "end": 11.0, "plate": "bloom",  "transition": "flash"},
     {"start": 11.0, "end": 16.0, "plate": "storm",  "transition": "drop"},
     {"start": 16.0, "end": 19.5, "plate": "ascend", "transition": "flash"},
-    {"start": 19.5, "end": 23.0, "plate": "end",    "transition": "whip"}
+    {"start": 19.5, "end": 24.5, "video": "../brand/end-card.mp4", "end_card": true, "cue": "whoosh"}
   ],
   "text": [
     {"text": "1", "role": "numeral", "fx": "behind", "at": 0, "out": 2.95, "y": 1340, "size": 930, "exit": "cut"},
@@ -32,12 +32,7 @@
 
     {"text": "I TRUST MY VISION,", "role": "voice", "fx": "track", "at": 16.75, "out": 19.45, "y": 700, "size": 88, "exit": "whip"},
     {"text": "AND I LEAD", "role": "voice", "fx": "rise", "at": 17.5, "out": 19.45, "y": 830, "size": 88, "exit": "whip"},
-    {"text": "THE WAY.", "role": "title", "fx": "slam", "at": 18.0, "out": 19.45, "y": 1100, "size": 230, "color": "accent", "sweep": 18.4, "exit": "whip"},
-
-    {"text": "FIND YOUR", "role": "voice", "fx": "rise", "at": 19.75, "out": 23.0, "y": 500, "exit": "cut"},
-    {"text": "NUMBER", "role": "title", "fx": "slam", "at": 20.0, "out": 23.0, "y": 790, "size": 270, "exit": "cut"},
-    {"text": "Free calculator at", "role": "support", "fx": "rise", "at": 20.5, "out": 23.0, "y": 930, "exit": "cut"},
-    {"text": "HEALERSCODE.COM", "role": "title", "fx": "rise", "at": 21.0, "out": 23.0, "y": 1070, "size": 112, "color": "accent", "sweep": 21.5, "exit": "cut"}
+    {"text": "THE WAY.", "role": "title", "fx": "slam", "at": 18.0, "out": 19.45, "y": 1100, "size": 230, "color": "accent", "sweep": 18.4, "exit": "whip"}
   ],
   "cues": [[16.0, "riser"], [4.0, "riser"]]
 }

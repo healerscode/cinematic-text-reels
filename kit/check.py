@@ -13,6 +13,7 @@ import motion as M
 import numpy as np
 
 bad = 0
+CARD = 5.0      # seconds the end card needs so the button and address can be read
 LEAD = dict(slam=.21, track=.75, focus=.5, roll=.19, cut=0, behind=.6)
 
 
@@ -38,6 +39,15 @@ def name(it):
 r = X.load(sys.argv[1])
 words = [it for it in r["text"] if it["role"] != "numeral"]
 S = X.SAFE
+card = r["shots"][-1] if r["shots"][-1].get("end_card") else None
+body = card["start"] if card else r["duration"]      # the text rules apply up to here
+
+if not r.get("labels"):                              # the labelled effects demo has no end card
+    say(card, "the last shot is the approved end card", "" if card else 'add {"video": "../brand/end-card.mp4", "end_card": true}')
+if card:
+    say(card["end"] - card["start"] >= CARD, f"end card on screen at least {CARD} s", f"{card['end'] - card['start']:.2f} s")
+    e = [name(i) for i in r["text"] if i["out"] > body]
+    say(not e, "nothing drawn over the end card", ", ".join(e))
 
 e = [name(i) for i in words for b in ([box(i, w, z) for (w, _), z in zip(i["items"], i["sizes"])] if i["fx"] == "roll" else [box(i)])
      if b[0] < S["x0"] - 1 or b[2] > S["x1"] + 1 or b[1] < S["y0"] or b[3] > S["y1"]]
@@ -85,7 +95,7 @@ say(not e, "never more than 9 words or 4 lines on screen", "; ".join(e))
 
 e = []
 last = 0.0
-for a in sorted([a for i in words for a in M.landings(i)] + [s["start"] for s in r["shots"]] + [r["duration"]]):
+for a in sorted([a for i in words for a in M.landings(i)] + [s["start"] for s in r["shots"]] + [body]):
     if a - last > 2.01:
         e.append(f"{last}-{a} s")
     last = a
@@ -116,6 +126,14 @@ if len(sys.argv) > 2:
                 j = np.arange(max(w, i - 3600), min(i + 3600, len(pcm) - w), 48)
                 off.append((int(j[np.argmax((c[j + w] - c[j] + 1e-3) / (c[j] - c[j - w] + 1e-3))]) - i) / 24000)
         say(all(abs(o) <= 1 / r["fps"] for o in off), "every hit sounds within one frame of its landing", "ms: " + " ".join(f"{o * 1000:+.0f}" for o in off))
+    if card:
+        def grab(*a):
+            raw = subprocess.run([X.FFMPEG, "-v", "error", *a, "-frames:v", "1", "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+            return np.frombuffer(raw, np.uint8).astype(float)
+        src = str(X.Path(r["dir"]) / card["video"])
+        p, q = grab("-sseof", "-0.2", "-i", f), grab("-sseof", "-0.2", "-i", src)
+        d = np.abs(p - q).mean() if len(p) == len(q) and len(p) else 255
+        say(d < 4, "end card matches the approved artwork", f"average difference {d:.1f} of 255")
     low = []
     for i in words:
         for k, at in enumerate(M.landings(i)):
