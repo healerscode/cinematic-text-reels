@@ -88,7 +88,12 @@ def mix(cues, duration, shots, beat, seed=7, own=(), files=None, bed_file=None):
                 continue                       # this sound is banned for the brand: stay silent
             m = np.abs(x).max(1)
             # swells end on the landing; everything else STARTS on it (attack = first sample over 30% of the peak)
-            off = int(np.argmax(m)) if name in ("whoosh", "riser") else int(np.argmax(m > .3 * m.max()))
+            if name in ("whoosh", "riser"):
+                off = int(np.argmax(m))
+            else:   # attack = where the next 20 ms is loudest compared with the 20 ms before it (what ears, and check.py, hear)
+                c, w = np.cumsum(np.r_[0, m ** 2]), int(.02 * SR)
+                j = np.arange(w, min(len(m) - w, int(.6 * SR)), 24)
+                off = int(j[np.argmax((c[j + w] - c[j] + 1e-6) / (c[j] - c[j - w] + 1e-6))]) if len(j) else 0
             g = {"hit": .95, "thump": .6, "whoosh": .5, "tick": .3, "shimmer": .45, "riser": .5}.get(name, .5) / max(m.max(), 1e-6)
             i0 = int(round(at * SR)) - off
             s0 = max(0, -i0); i1 = max(0, i0); mm = min(len(x) - s0, n - i1)
