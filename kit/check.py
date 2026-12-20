@@ -128,7 +128,11 @@ if len(sys.argv) > 2:
                 c = np.cumsum(np.r_[0, pcm ** 2]); i, w = int(t * 24000), 480
                 j = np.arange(max(w, i - 3600), min(i + 3600, len(pcm) - w), 48)
                 off.append((int(j[np.argmax((c[j + w] - c[j] + 1e-3) / (c[j] - c[j - w] + 1e-3))]) - i) / 24000)
-        say(all(abs(o) <= 1 / r["fps"] for o in off), "every hit sounds within one frame of its landing", "ms: " + " ".join(f"{o * 1000:+.0f}" for o in off))
+        # a brand's own hit may swell into its landing over about 0.1 s, so it gets two frames; a made-up hit gets one
+        soft = (r.get("sound_files") or {}).get("hit") is not None
+        tol = (2 if soft else 1) / r["fps"]
+        say(all(abs(o) <= tol for o in off), f"every hit sounds within {'two frames' if soft else 'one frame'} of its landing",
+            "ms: " + " ".join(f"{o * 1000:+.0f}" for o in off))
     if card:
         def grab(*a):
             raw = subprocess.run([X.FFMPEG, "-v", "error", *a, "-frames:v", "1", "-vf", "scale=270:480", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
