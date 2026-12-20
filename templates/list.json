@@ -4,6 +4,7 @@
  "fps": 24,
  "bpm": 120,
  "theme": "cobalt",
+ "shade": 0.9,
  "shots": [
   {
    "start": 0,
