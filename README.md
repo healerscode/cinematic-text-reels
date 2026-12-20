@@ -53,7 +53,12 @@ A 24.5 s reel took about 2 to 3 minutes on an 8-core laptop. Use `--workers 2` o
 ```json
 {"start": 0, "end": 3, "video": "../footage/shot1.mp4", "luma_matte": [0.07, 0.16], "exposure": 0.8}
 ```
-A shot. Use `video` (path from the reel file) or a built-in `plate`: `summit`, `road`, `bloom`, `storm`, `ascend`, `end`. Optional `transition`: `whip`, `flash`, `drop`. `offset` starts later in the clip. `"keep_sound": true` plays the clip's own sound (a person talking) and lowers the music under it.
+A shot. Use `video` (path from the reel file) or a built-in `plate`: `summit`, `road`, `bloom`, `storm`, `ascend`, `end`. Optional `transition`: `whip`, `flash`, `drop`. `offset` starts later in the clip. `"keep_sound": true` plays the clip's own sound (a voice) and lowers the music under it.
+
+```json
+{"bed_file": "/path/to/bed.mp3", "sound_files": {"hit": "/path/to/hit.wav", "tick": "/path/to/click.wav", "whoosh": null}}
+```
+A brand's own sounds. Put this in `brand.local.json` next to `kit/` (never in git) so every plan on that machine uses it, or in one plan. Cue names: `hit`, `thump`, `tick`, `whoosh`, `shimmer`, `riser`; `null` means silence. Without it, the kit makes its own sounds.
 
 ```json
 {"start": 19.5, "end": 24.5, "video": "../brand/end-card.mp4", "end_card": true, "cue": "whoosh"}
@@ -69,7 +74,7 @@ A line. `at` = fully readable and sound hits. `out` = gone. `fx`: `slam`, `rise`
 
 | Path | What |
 |---|---|
-| `brand/` | the approved end card |
+| `brand/` | the two approved end cards |
 | `templates/` | one blank plan per format |
 | `reels/` | the worked example and the effects demo; put your own videos here |
 | `kit/motion.py` | easing, type, every text effect |
@@ -78,6 +83,7 @@ A line. `at` = fully readable and sound hits. `out` = gone. `fx`: `slam`, `rise`
 | `kit/render.py` | reel file to MP4 |
 | `kit/check.py` | the self-check |
 | `kit/sheet.py` | contact sheets |
+| `kit/end_card_text.py` | changes only the end card's button text, for approved wording |
 
 ## Good neighbours
 
@@ -91,4 +97,4 @@ What this one adds: Python and ffmpeg only, sound locked to the landing frame, a
 
 ## License
 
-Code and text: MIT, see [LICENSE](LICENSE). Fonts: Anton, Cinzel and DM Sans under the SIL Open Font License 1.1; their licenses are in `fonts/`. The end card in `brand/`, the logo, and the names "The Healer's Code" and "healerscode.com" belong to The Healer's Code and are not covered by the MIT license.
+Code and text: MIT, see [LICENSE](LICENSE). Fonts: Anton, Cinzel and DM Sans under the SIL Open Font License 1.1; their licenses are in `fonts/`. The end cards in `brand/`, the logo, and the names "The Healer's Code" and "healerscode.com" belong to The Healer's Code and are not covered by the MIT license.

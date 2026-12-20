@@ -37,7 +37,7 @@
   {
    "start": 18.0,
    "end": 23.0,
-   "video": "../brand/end-card.mp4",
+   "video": "../brand/end-card-general.mp4",
    "end_card": true,
    "cue": "whoosh"
   }

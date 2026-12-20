@@ -33,6 +33,14 @@ def load(path, theme=None):
     """Fill defaults and resolve sizes so every module reads the same numbers."""
     r = json.loads(Path(path).read_text())
     r["dir"] = str(Path(path).resolve().parent)
+    # brand.local.json (next to kit/, never in git) holds a brand's own sound files on this machine.
+    # A reel's own "bed_file" / "sound_files" win over it.
+    local = Path(__file__).resolve().parent.parent / "brand.local.json"
+    if local.exists():
+        b = json.loads(local.read_text())
+        for k in ("bed_file", "sound_files"):
+            if k in b and k not in r:
+                r[k], r["_" + k + "_dir"] = b[k], str(local.parent)
     r.setdefault("fps", 24)
     r["theme"] = theme or r.get("theme", "cobalt")
     r["beat"] = 60 / r.get("bpm", 120)
@@ -277,6 +285,19 @@ def run(*a):
     return subprocess.run([FFMPEG, "-hide_banner", "-y", *map(str, a)], capture_output=True, text=True)
 
 
+def where(r, key, p):
+    return Path(r.get("_" + key + "_dir", r["dir"])) / p
+
+
+def sound_files(r):
+    """Cue name to sound file. null means silence (a sound the brand does not use)."""
+    return {k: None if v is None else clip_sound(where(r, "sound_files", v)) for k, v in r.get("sound_files", {}).items()}
+
+
+def bed_sound(r):
+    return clip_sound(where(r, "bed_file", r["bed_file"])) if r.get("bed_file") else None
+
+
 def own_sound(r):
     """The end card's sound, and the sound of any shot marked "keep_sound" (a person talking)."""
     out = []
@@ -301,7 +322,7 @@ def audio(r, tmp):
         src = Path(r["dir"]) / r["music"]
     else:
         x = S.mix(cues(r), r["duration"], [(s["start"], s["end"], s.get("plate")) for s in r["shots"]], r["beat"],
-                  own=own_sound(r))
+                  own=own_sound(r), files=sound_files(r), bed_file=bed_sound(r))
         with wave.open(str(raw), "wb") as w:
             w.setnchannels(2); w.setsampwidth(2); w.setframerate(S.SR)
             w.writeframes((np.clip(x, -1, 1) * 32000).astype("<i2").tobytes())

@@ -1,8 +1,8 @@
 # Formats: one template for every kind of video
 
-Every video starts from one of these templates. Pick the closest one, copy it into `reels/`, and replace the words and footage. Every format ends on the approved end card and must pass `kit/check.py`.
+Every video starts from one of these templates. Pick the closest one, copy it into `reels/`, and replace the words and footage. Every format ends on an approved end card (the numbers version for numerology, the general one for everything else) and must pass `kit/check.py`.
 
-![One frame from each template](examples/formats.jpg)
+![One frame from the text-led templates](examples/formats.jpg)
 
 | Format | Template | Length | Use it for |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Every video starts from one of these templates. Pick the closest one, copy it in
 | Text reel | [templates/text-reel.json](templates/text-reel.json) | 20 to 30 s | an idea told in words over pictures, with a problem and a turn (the Life Path series uses this) |
 | List | [templates/list.json](templates/list.json) | 20 to 25 s | tips, signs, steps, myths |
 | Quote | [templates/quote.json](templates/quote.json) | 12 s | an affirmation, a teaching or a client's words |
-| Talking head | [templates/talking-head.json](templates/talking-head.json) | any | a person speaking to camera: lessons, answers, stories, clips from a live |
+| Talking head | the brand's talking-head kit (see the asset map) | any | a person speaking to camera: lessons, answers, stories, clips from a live |
 
 None fits? Do not invent a format. Ask, and once it is approved, add its template here so the next video can use it.
 
@@ -32,14 +32,9 @@ The full shape: hook, setup and big idea, proof, tension, turn, payoff, end card
 - A client's words need their permission. Never make up a quote.
 
 ## Talking head
-- **The voice sets the timing.** Get word times from a transcript and put each line's `at` on the spoken stress, within 2 frames. Add `"timing": "voice"` so the checker does not ask for the beat grid.
-- Use the person's footage with `"keep_sound": true`. The kit plays their voice and lowers the music bed 12 dB under it.
-- Text sits low, around y 1150, under the face. Never cover the mouth or eyes.
-- Real footage is brighter and busier than the plates. If the checker fails contrast, first raise `"shade"` (top level, 0.80 by default, up to 0.95), then lower that shot's `"exposure"` (0.8 by default), and on a bright background use white for the key word instead of gold.
-- Captions are 1 to 3 words at a time, title role, about 120 px, cut on and off. Key words go in the accent; at most one SLAM per 5 s.
-- Do not caption every word unless asked for full captions. Then use the same style: up to 3 words a screen, white, the spoken key word in gold.
-- Cut out pauses, filler words and false starts before adding text. Never cut words in a way that changes what was meant.
-- No text in the first 0.5 s of a new thought if the speaker is still drawing breath: land on the word, not before it.
+A person speaking to camera (lessons, answers, stories, clips from lives) does **not** use this repo's templates. It uses the brand's existing talking-head kit and pipeline, which the asset map names, with their approved titles, captions, overlays and end card. Do not restyle those with the effects here.
+
+If a text-led video carries a voice-over, keep the voice with `"keep_sound": true` on its shot and put `"timing": "voice"` in the plan: land each key word within 2 frames of its spoken stress, and the checker stops asking for the beat grid. Real footage is brighter and busier than the plates; if the checker fails contrast, raise `"shade"` (0.80 by default, up to 0.95), then lower the shot's `"exposure"`.
 
 ## Editing a video that already exists
 Remakes, re-cuts, trims and resizes follow the same standard. Rebuild the text with the closest template rather than keeping old text burned into the footage, and finish on the end card. If only footage with text already on it exists, say so and ask before going on.

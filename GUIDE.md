@@ -34,9 +34,12 @@ Per format: [FORMATS.md](FORMATS.md). Short hook, text reel, list, quote and tal
 
 ## The end card
 
-Every video ends with [brand/end-card.mp4](brand/end-card.mp4). It is approved as it is.
+Every video ends with an approved end card. There are two, identical except for the button:
 
-![The approved end card](brand/end-card.jpg)
+| [brand/end-card.mp4](brand/end-card.mp4) | [brand/end-card-general.mp4](brand/end-card-general.mp4) |
+|---|---|
+| ![Numbers version](brand/end-card.jpg) | ![General version](brand/end-card-general.jpg) |
+| numerology and number videos | everything else |
 
 ```json
 {"start": 19.5, "end": 24.5, "video": "../brand/end-card.mp4", "end_card": true, "cue": "whoosh"}
@@ -44,7 +47,7 @@ Every video ends with [brand/end-card.mp4](brand/end-card.mp4). It is approved a
 
 - `"end_card": true` passes it through untouched: no grain, glow, grading, shake or text on top. Its own sound plays.
 - Keep it on screen for 5 s. The animation takes about 2.5 s; the last frame then holds so people can read the button and the address.
-- It already asks viewers to act. Do not add another "find your number" screen before it.
+- It already asks viewers to act. Do not add another call-to-action screen before it.
 - If you have the project that made it, render from that for the best quality, with the same design.
 - The rules below for type, safe box, pills and color are for the screens **before** the card. Never use them as a reason to change it.
 
@@ -153,6 +156,7 @@ Never fade to black in the middle of a reel. It tells people it is over.
 ## Sound
 - Stereo, 48 kHz, **-14 LUFS, true peak at or under -1 dBTP**. After ffmpeg `loudnorm`, always add `-ar 48000 -ac 2`: that filter changes the sample rate.
 - Layers: bed, beat pulse, one cue per *line*, hits on the few big words.
+- The kit makes every sound itself unless `brand.local.json` (or the plan) names the brand's own files. Use the brand's files whenever they exist, and set a sound the brand does not use to `null` so it stays silent.
 - Whooshes and risers **end** on the landing. Hits **start** on it.
 - Duck the bed about 75% for 0.16 s under every hit. The hole is what makes the hit feel big.
 - Phones cannot play 40 Hz. Every sub hit also needs a knock near 200 Hz and a 20 ms crack.

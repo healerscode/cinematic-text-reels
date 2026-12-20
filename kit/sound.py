@@ -65,8 +65,9 @@ def shimmer(root=440):
                for i, (m, a) in enumerate(((1, .5), (1.5, .35), (2, .3), (3, .16), (4.01, .1)))) * .35
 
 
-def mix(cues, duration, shots, beat, seed=7, own=()):
-    """cues: [(time, name)]. own: [(time, stereo, kind)] clips that bring their own sound; kind "card" or "voice". Returns stereo float array."""
+def mix(cues, duration, shots, beat, seed=7, own=(), files=None, bed_file=None):
+    """cues: [(time, name)]. own: [(time, stereo, kind)] clips that bring their own sound; kind "card" or "voice".
+    files: {cue name: stereo array, or None for silence} replaces the made-up sounds. bed_file: stereo array, looped. Returns stereo float array."""
     rng, n = np.random.default_rng(seed), int(round(duration * SR))
     fx, bed, duck = np.zeros((n, 2)), np.zeros((n, 2)), np.ones(n)
     tt = np.arange(n) / SR
@@ -78,8 +79,26 @@ def mix(cues, duration, shots, beat, seed=7, own=()):
             fx[i:i + m, 0] += sig[s:s + m] * gain * (1 - max(0, pan))
             fx[i:i + m, 1] += sig[s:s + m] * gain * (1 + min(0, pan))
 
+    files = files or {}
     for k, (at, name) in enumerate(sorted(cues)):
         pan = .25 * (-1) ** k
+        if name in files:
+            x = files[name]
+            if x is None:
+                continue                       # this sound is banned for the brand: stay silent
+            m = np.abs(x).max(1)
+            # swells end on the landing; everything else STARTS on it (attack = first sample over 30% of the peak)
+            off = int(np.argmax(m)) if name in ("whoosh", "riser") else int(np.argmax(m > .3 * m.max()))
+            g = {"hit": .95, "thump": .6, "whoosh": .5, "tick": .3, "shimmer": .45, "riser": .5}.get(name, .5) / max(m.max(), 1e-6)
+            i0 = int(round(at * SR)) - off
+            s0 = max(0, -i0); i1 = max(0, i0); mm = min(len(x) - s0, n - i1)
+            if mm > 0:
+                fx[i1:i1 + mm] += x[s0:s0 + mm] * g
+            if name == "hit":
+                i = int(at * SR); mm = min(n - i, int(.5 * SR))
+                if mm > 0:
+                    duck[i:i + mm] = np.minimum(duck[i:i + mm], 1 - .75 * np.exp(-np.arange(mm) / SR / .16))
+            continue
         if name == "hit":
             add(sub_hit(rng), at, .95)
             w, e = whoosh(rng, .34); add(w, at - e / SR, .38, pan)
@@ -110,6 +129,9 @@ def mix(cues, duration, shots, beat, seed=7, own=()):
                   for f, a in ((55, .5), (110, .55), (164.8, .34), (220, .26), (329.6, .14), (440, .07)))
         air = band(rng.standard_normal(n), 2000, 6000) * .035
         bed[:, ch] = (pad * pulse * .16 + air * .5) * level
+    if bed_file is not None and len(bed_file):
+        loop = np.resize(bed_file, (n, 2)) if len(bed_file) < n else bed_file[:n]
+        bed = loop * (.09 / max(np.sqrt((loop ** 2).mean()), 1e-6)) * level[:, None]
     out = bed * duck[:, None] + fx
     for at, clip, kind in own:
         i = int(at * SR); clip = clip[:n - i].copy()

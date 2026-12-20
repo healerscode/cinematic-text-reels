@@ -3,3 +3,5 @@ footage/
 __pycache__/
 .DS_Store
 .env*
+brand.local.json
+ASSETS.local.md
