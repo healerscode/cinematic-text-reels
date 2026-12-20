@@ -1,0 +1,23 @@
+{
+  "title": "The effects, one by one", "fps": 24, "bpm": 120, "theme": "cobalt", "labels": true,
+  "shots": [
+    {"start": 0,  "end": 2,  "plate": "summit", "label": "1. BEHIND", "note": "numeral masked by the subject"},
+    {"start": 2,  "end": 4,  "plate": "end",    "transition": "flash", "label": "2. SLAM", "note": "5 frames in, lands on the beat, 5% compress"},
+    {"start": 4,  "end": 6,  "plate": "road",   "transition": "whip",  "label": "3. RISE", "note": "masked at the baseline, 70 ms per word"},
+    {"start": 6,  "end": 9,  "plate": "bloom",  "transition": "flash", "label": "4. SLOT ROLL", "note": "one slot, each word knocks out the last"},
+    {"start": 9,  "end": 11.5, "plate": "ascend", "transition": "whip", "label": "5. TRACK-IN + SWEEP", "note": "letters gather, then one glint"},
+    {"start": 11.5, "end": 13.5, "plate": "storm", "transition": "drop", "label": "6. FOCUS PULL", "note": "26 px blur to sharp in 12 frames"},
+    {"start": 13.5, "end": 16, "plate": "storm", "label": "7. EMBER BURN (exit)", "note": "burns left to right in 0.8 s"}
+  ],
+  "text": [
+    {"text": "DEPTH", "role": "voice", "fx": "cut", "at": 0, "out": 1.95, "y": 450, "size": 112, "exit": "cut"},
+    {"text": "1", "role": "numeral", "fx": "behind", "at": 0.5, "out": 1.95, "y": 1340, "size": 930, "exit": "cut", "cue": "hit"},
+    {"text": "IMPACT", "role": "hero", "fx": "slam", "at": 2.5, "out": 3.95, "y": 900, "exit": "push"},
+    {"text": "WORDS CLIMB", "role": "title", "fx": "rise", "at": 4.5, "out": 5.95, "y": 780, "exit": "whip"},
+    {"text": "INTO PLACE", "role": "title", "fx": "rise", "at": 5.0, "out": 5.95, "y": 980, "color": "accent", "exit": "whip"},
+    {"role": "title", "fx": "roll", "items": [["LEADERSHIP", 6.5], ["ORIGINALITY", 7.25], ["COURAGE", 8.0]], "out": 8.95, "y": 880, "size": 210, "exit": "whip"},
+    {"text": "PIONEER", "role": "title", "fx": "track", "at": 10.0, "out": 11.45, "y": 880, "size": 250, "color": "accent", "sweep": 10.4, "exit": "whip"},
+    {"text": "YOUR SHADOW", "role": "voice", "fx": "focus", "at": 12.5, "out": 13.45, "y": 860, "size": 112, "exit": "cut"},
+    {"text": "LET IT GO", "role": "title", "fx": "rise", "at": 14.0, "out": 15.6, "y": 880, "size": 200, "exit": "embers"}
+  ]
+}

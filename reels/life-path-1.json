@@ -1,0 +1,43 @@
+{
+  "title": "Life Path 1 (rebuild of v7, stand-in backgrounds)",
+  "fps": 24, "bpm": 120, "theme": "cobalt",
+  "shots": [
+    {"start": 0.0,  "end": 3.0,  "plate": "summit"},
+    {"start": 3.0,  "end": 7.0,  "plate": "road",   "transition": "whip"},
+    {"start": 7.0,  "end": 11.0, "plate": "bloom",  "transition": "flash"},
+    {"start": 11.0, "end": 16.0, "plate": "storm",  "transition": "drop"},
+    {"start": 16.0, "end": 19.5, "plate": "ascend", "transition": "flash"},
+    {"start": 19.5, "end": 23.0, "plate": "end",    "transition": "whip"}
+  ],
+  "text": [
+    {"text": "1", "role": "numeral", "fx": "behind", "at": 0, "out": 2.95, "y": 1340, "size": 930, "exit": "cut"},
+    {"text": "LIFE PATH 1", "role": "voice", "fx": "cut", "at": 0, "out": 1.0, "y": 450, "size": 112, "exit": "whip"},
+    {"text": "YOU DIDN'T COME HERE", "role": "voice", "fx": "rise", "at": 1.5, "out": 2.95, "y": 420, "size": 70, "exit": "whip"},
+    {"text": "TO FOLLOW.", "role": "title", "fx": "slam", "at": 2.0, "out": 2.95, "y": 650, "size": 210, "exit": "whip"},
+
+    {"text": "YOU CAME TO", "role": "voice", "fx": "rise", "at": 3.5, "out": 5.25, "y": 540, "exit": "push"},
+    {"text": "BLAZE", "role": "hero", "fx": "slam", "at": 4.0, "out": 5.25, "y": 890, "size": 330, "exit": "push"},
+    {"text": "THE TRAIL.", "role": "voice", "fx": "rise", "at": 4.5, "out": 5.25, "y": 1040, "cue": "thump", "exit": "push"},
+    {"text": "THE", "role": "voice", "fx": "rise", "at": 5.75, "out": 6.95, "y": 500, "exit": "whip"},
+    {"text": "PIONEER", "role": "title", "fx": "track", "at": 6.0, "out": 6.95, "y": 780, "size": 250, "color": "accent", "sweep": 6.25, "cue": "hit", "exit": "whip"},
+
+    {"text": "YOUR GIFTS", "role": "voice", "fx": "rise", "at": 7.5, "out": 10.95, "y": 590, "size": 72, "exit": "cut"},
+    {"role": "title", "fx": "roll", "items": [["LEADERSHIP", 8.0], ["ORIGINALITY", 9.0], ["COURAGE", 10.0]], "out": 10.95, "y": 840, "size": 210, "color": "accent", "exit": "cut"},
+
+    {"text": "YOUR SHADOW", "role": "voice", "fx": "focus", "at": 11.5, "out": 14.0, "y": 550, "size": 72, "exit": "cut"},
+    {"text": "\"I'LL JUST DO IT", "role": "voice", "fx": "rise", "at": 12.0, "out": 14.0, "y": 710, "size": 84, "exit": "embers"},
+    {"text": "MYSELF.\"", "role": "title", "fx": "slam", "at": 12.5, "out": 14.0, "y": 960, "size": 210, "impact": 0.6, "exit": "embers"},
+    {"text": "ASK FOR HELP", "role": "title", "fx": "rise", "at": 14.5, "out": 15.95, "y": 800, "size": 168, "cue": "thump", "exit": "cut"},
+    {"text": "OUT LOUD.", "role": "voice", "fx": "rise", "at": 15.0, "out": 15.95, "y": 950, "color": "accent", "exit": "cut"},
+
+    {"text": "I TRUST MY VISION,", "role": "voice", "fx": "track", "at": 16.75, "out": 19.45, "y": 700, "size": 88, "exit": "whip"},
+    {"text": "AND I LEAD", "role": "voice", "fx": "rise", "at": 17.5, "out": 19.45, "y": 830, "size": 88, "exit": "whip"},
+    {"text": "THE WAY.", "role": "title", "fx": "slam", "at": 18.0, "out": 19.45, "y": 1100, "size": 230, "color": "accent", "sweep": 18.4, "exit": "whip"},
+
+    {"text": "FIND YOUR", "role": "voice", "fx": "rise", "at": 19.75, "out": 23.0, "y": 500, "exit": "cut"},
+    {"text": "NUMBER", "role": "title", "fx": "slam", "at": 20.0, "out": 23.0, "y": 790, "size": 270, "exit": "cut"},
+    {"text": "Free calculator at", "role": "support", "fx": "rise", "at": 20.5, "out": 23.0, "y": 930, "exit": "cut"},
+    {"text": "HEALERSCODE.COM", "role": "title", "fx": "rise", "at": 21.0, "out": 23.0, "y": 1070, "size": 112, "color": "accent", "sweep": 21.5, "exit": "cut"}
+  ],
+  "cues": [[16.0, "riser"], [4.0, "riser"]]
+}

@@ -1,0 +1,113 @@
+"""Sound design made from scratch with numpy (no samples, nothing to license).
+Every cue's PEAK sits on the landing frame: risers end on it, hits start on it."""
+import numpy as np
+
+SR = 48000
+
+
+def env(n, a, d):
+    t = np.arange(n) / SR
+    return np.minimum(1, t / max(a, 1e-4)) * np.exp(-np.maximum(0, t - a) / d)
+
+
+def lowpass(x, fc):
+    """Zero-phase FFT low-pass, 12 dB/oct style."""
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X / (1 + (f / fc) ** 4) ** .5, len(x))
+
+
+def band(x, lo, hi):
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR)
+    return np.fft.irfft(X * ((f / lo) ** 2 / (1 + (f / lo) ** 2)) / (1 + (f / hi) ** 4) ** .5, len(x))
+
+
+def sub_hit(rng):
+    """Cinematic hit: sine falling 95 to 38 Hz, plus a 30 ms crack so phones can hear it."""
+    n = int(1.1 * SR); t = np.arange(n) / SR
+    f = 38 + 57 * np.exp(-t * 16)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .003, .28)
+    knock = np.sin(2 * np.pi * np.cumsum(170 + 260 * np.exp(-t * 45)) / SR) * env(n, .001, .055) * .55
+    crack = band(rng.standard_normal(n), 900, 6000) * env(n, .0008, .022) * .5
+    return np.tanh(1.5 * body) * .8 + knock + crack
+
+
+def thump(rng):
+    n = int(.3 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * np.cumsum(75 + 130 * np.exp(-t * 40)) / SR) * env(n, .002, .07)
+            + band(rng.standard_normal(n), 1500, 7000) * env(n, .0008, .012) * .25)
+
+
+def whoosh(rng, dur=.42):
+    """Air that PEAKS at the end. Place it so the end is the landing."""
+    n, tail = int(dur * SR), int(.14 * SR)
+    x, out = rng.standard_normal(n + tail), np.zeros(n + tail)
+    for k, (lo, hi) in enumerate(((250, 900), (700, 2600), (2200, 8000))):   # opens upward
+        p = np.clip(np.arange(n + tail) / n, 0, 1) ** (2 + k * 1.6)
+        out += band(x, lo, hi) * p * (1.0, .8, .5)[k]
+    out[n:] *= np.exp(-np.arange(tail) / SR / .03)
+    return out * .55, n
+
+
+def riser(rng, dur):
+    n = int(dur * SR); t = np.arange(n) / SR; p = t / dur
+    tone = np.sin(2 * np.pi * np.cumsum(110 * 2 ** (p * 2)) / SR) * .25
+    return (band(rng.standard_normal(n), 500, 7000) * .4 + tone) * p ** 2.5, n
+
+
+def tick(rng, f):
+    n = int(.09 * SR); t = np.arange(n) / SR
+    return np.sin(2 * np.pi * f * t) * env(n, .001, .016) * .5 + band(rng.standard_normal(n), 3000, 9000) * env(n, .0005, .006) * .3
+
+
+def shimmer(root=440):
+    n = int(1.8 * SR); t = np.arange(n) / SR
+    return sum(np.sin(2 * np.pi * root * m * t + i) * env(n, .02 + .03 * i, .55) * a
+               for i, (m, a) in enumerate(((1, .5), (1.5, .35), (2, .3), (3, .16), (4.01, .1)))) * .35
+
+
+def mix(cues, duration, shots, beat, seed=7):
+    """cues: [(time, name)]. Returns stereo float array."""
+    rng, n = np.random.default_rng(seed), int(round(duration * SR))
+    fx, bed, duck = np.zeros((n, 2)), np.zeros((n, 2)), np.ones(n)
+    tt = np.arange(n) / SR
+
+    def add(sig, at, gain, pan=0.0):
+        i = int(round(at * SR)); s = max(0, -i); i = max(0, i)
+        m = min(len(sig) - s, n - i)
+        if m > 0:
+            fx[i:i + m, 0] += sig[s:s + m] * gain * (1 - max(0, pan))
+            fx[i:i + m, 1] += sig[s:s + m] * gain * (1 + min(0, pan))
+
+    for k, (at, name) in enumerate(sorted(cues)):
+        pan = .25 * (-1) ** k
+        if name == "hit":
+            add(sub_hit(rng), at, .95)
+            w, e = whoosh(rng, .34); add(w, at - e / SR, .38, pan)
+            i = int(at * SR); m = min(n - i, int(.5 * SR))
+            if m > 0:
+                duck[i:i + m] = np.minimum(duck[i:i + m], 1 - .75 * np.exp(-np.arange(m) / SR / .16))
+        elif name == "thump":
+            add(thump(rng), at, .6)
+            w, e = whoosh(rng, .19); add(w, at - e / SR, .30, pan)
+        elif name == "whoosh":
+            w, e = whoosh(rng); add(w, at - e / SR, .5, pan)
+        elif name == "tick":
+            add(tick(rng, 900 * 2 ** ((k % 4) * 2 / 12)), at, .26, pan)
+        elif name == "shimmer":
+            add(shimmer(), at, .42)
+        elif name == "riser":
+            r, e = riser(rng, 1.4); add(r, at - e / SR, .5)
+    # bed: warm fifth, pulse on the beat, darker in `storm`
+    level = np.ones(n)
+    for a, b, kind in shots:
+        level[int(a * SR):int(b * SR)] = {"storm": .45, "end": .7}.get(kind, 1.0)
+    level = lowpass(np.r_[np.full(SR, level[0]), level, np.full(SR, level[-1])], 3)[SR:SR + n]
+    pulse = .55 + .45 * np.exp(-((tt % beat) / .16))
+    for ch, det in enumerate((.997, 1.003)):
+        pad = sum(np.sin(2 * np.pi * f * det * tt + f) * a * (.8 + .2 * np.sin(tt * .7 + f))
+                  for f, a in ((55, .5), (110, .55), (164.8, .34), (220, .26), (329.6, .14), (440, .07)))
+        air = band(rng.standard_normal(n), 2000, 6000) * .035
+        bed[:, ch] = (pad * pulse * .16 + air * .5) * level
+    out = bed * duck[:, None] + fx
+    out[-int(.25 * SR):] *= np.linspace(1, 0, int(.25 * SR))[:, None] ** .5
+    return np.tanh(out * .9)
