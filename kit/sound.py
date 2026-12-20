@@ -90,11 +90,15 @@ def mix(cues, duration, shots, beat, seed=7, own=(), files=None, bed_file=None):
             # swells end on the landing; everything else STARTS on it (attack = first sample over 30% of the peak)
             if name in ("whoosh", "riser"):
                 off = int(np.argmax(m))
-            else:   # the landing = the loudest moment of the file. Some brand hits swell for a second
-                    # and land at the end: the landing is that peak, not the first sound.
-                c, w = np.cumsum(np.r_[0, m ** 2]), int(.01 * SR)
-                j = np.arange(0, len(m) - w, 24)
-                off = int(j[np.argmax(c[j + w] - c[j])]) if len(j) else 0        # the loudest 10 ms
+            else:   # the landing = the biggest jump in loudness in the file. Some brand hits swell for
+                    # a second and land at the end: the landing is that jump, not the first sound.
+                c, w = np.cumsum(np.r_[0, m ** 2]), int(.02 * SR)
+                j = np.arange(w, len(m) - w, 24)
+                off = int(j[np.argmax((c[j + w] - c[j]) - (c[j] - c[j - w]))]) if len(j) else 0
+                pre = int(.6 * SR)                 # keep at most 0.6 s of swell, faded in, so it never smears the beat before
+                if off > pre:
+                    x = x[off - pre:].copy(); off = pre
+                    f = int(.15 * SR); x[:f] *= np.linspace(0, 1, f)[:, None]
             g = {"hit": .95, "thump": .6, "whoosh": .5, "tick": .3, "shimmer": .45, "riser": .5}.get(name, .5) / max(m.max(), 1e-6)
             i0 = int(round(at * SR)) - off
             s0 = max(0, -i0); i1 = max(0, i0); mm = min(len(x) - s0, n - i1)

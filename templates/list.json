@@ -14,19 +14,19 @@
   {
    "start": 3.0,
    "end": 7.0,
-   "plate": "road",
+   "plate": "storm",
    "transition": "whip"
   },
   {
    "start": 7.0,
    "end": 11.0,
-   "plate": "road",
+   "plate": "ascend",
    "transition": "flash"
   },
   {
    "start": 11.0,
    "end": 15.0,
-   "plate": "ascend",
+   "plate": "summit",
    "transition": "whip"
   },
   {
